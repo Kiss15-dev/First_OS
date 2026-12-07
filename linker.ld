@@ -2,9 +2,9 @@ ENTRY(_start)
 
 SECTIONS
 {
-    . = 0xFFFFFFFF80009000;
+    . = 0xFFFFFFFF80010000;
 
-    .text : AT(0x9000)
+    .text : AT(0x10000)
     {
         *(.text)                  /* Сюда собирается весь код */
     }

@@ -16,12 +16,6 @@ extern syscall_handler
 
 section .text
 _start:
-	mov rax, 0xFFFFFFFF80001000
-	mov qword [rax], 0
-
-	mov rax, cr3
-	mov cr3, rax
-
 	call kernel_main
 	jmp $
 
