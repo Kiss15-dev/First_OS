@@ -11,16 +11,13 @@ typedef struct
 	uint64_t rax, rcx, rdx, rbx, rbp, rsi, rdi, r8, r9, r10, r11, r12, r13, r14, r15;
 } regs;
 
+void k_print();
+
 void kernel_main() {
 	//add_page();
 	init_gdt_kernel();
 	pmm_init();
 	idt_init();
-
-	char* video_memory = (char*)0xB8000;
-	video_memory[0] = 'Y';
-	video_memory[2] = 'E';
-	video_memory[4] = 'A';
 
 	scheluder_start_first_proc();
 

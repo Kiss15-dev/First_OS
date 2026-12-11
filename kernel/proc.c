@@ -8,8 +8,6 @@
 extern void user_test();
 extern void user_test_end();
 
-extern void user_test();
-
 struct proc* proc_list = NULL;
 
 void proc_list_init(void) {
@@ -39,7 +37,7 @@ struct proc* proc_create(uint64_t pml4_root_phys, uint64_t entry_point) {
 	if (new_proc == NULL) return NULL;
 
 	new_proc->kstack_top = kstack + PAGE_SIZE;
-	new_proc->pml4_root = vmm_create_pml4_root();
+	new_proc->pml4_root = pml4_root_phys;
 	uint64_t* rsp = (uint64_t*)new_proc->kstack_top;
 	uint64_t code_page_phys = (uint64_t)pmm_alloc_page();
 
